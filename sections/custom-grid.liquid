@@ -1,0 +1,51 @@
+{% comment %}
+Product Grid Section
+- Up to 6 product blocks, selected via product picker in the block settings
+- Each block renders basic product info and a button to open quick-view popup
+- Uses all_products lookup to render image/title; modal data fetched via /products/:handle.js
+{% endcomment %}
+
+
+<section id="custom-grid-{{ section.id }}" class="custom-grid-section">
+<div class="container grid-wrap">
+<div class="grid">
+{% for block in section.blocks limit:6 %}
+{% assign p = all_products[block.settings.product] %}
+<div class="grid-item" data-product-handle="{{ block.settings.product }}">
+{% if p.featured_image %}
+<img src="{{ p.featured_image | img_url: '600x600' }}" alt="{{ p.title }}" class="grid-image">
+{% endif %}
+<div class="grid-meta">
+<h3 class="grid-title">{{ p.title }}</h3>
+<div class="grid-price">{{ p.price | money }}</div>
+<button class="btn btn-quickview" data-handle="{{ block.settings.product }}">Quick View</button>
+</div>
+</div>
+{% endfor %}
+</div>
+</div>
+
+
+<!-- Modal placeholder (will be populated by JS) -->
+<div id="custom-quickview-modal" class="quickview-modal" aria-hidden="true">
+<div class="quickview-backdrop" data-close></div>
+<div class="quickview-dialog">
+<button class="quickview-close" data-close aria-label="Close">✕</button>
+<div class="quickview-content">
+<!-- content filled by JS -->
+</div>
+</div>
+</div>
+</section>
+
+
+{% schema %}
+{
+"name": "Custom Product Grid",
+"blocks": [
+{ "type": "product", "name": "Product", "settings": [ { "type": "product", "id": "product", "label": "Select product" } ] }
+],
+"max_blocks": 6,
+"presets": [ { "name": "Custom Grid", "category": "Products" } ]
+}
+{% endschema %}

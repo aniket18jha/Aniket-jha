@@ -1,0 +1,38 @@
+{% comment %}
+Custom Banner Section
+- Editable title, subtitle, button text & link from theme editor
+- Simple button animation using CSS
+- No external libraries, vanilla JS only
+{% endcomment %}
+
+
+<section id="custom-banner-{{ section.id }}" class="custom-banner-section">
+<div class="container">
+<div class="banner-inner">
+<h1 class="banner-title">{{ section.settings.title }}</h1>
+<p class="banner-subtitle">{{ section.settings.subtitle }}</p>
+<div class="banner-actions">
+<a href="{{ section.settings.primary_button_link }}" class="btn btn-primary" data-animate="pulse">{{ section.settings.primary_button_text }}</a>
+{% if section.settings.secondary_button_text != blank %}
+<a href="{{ section.settings.secondary_button_link }}" class="btn btn-secondary">{{ section.settings.secondary_button_text }}</a>
+{% endif %}
+</div>
+</div>
+</div>
+</section>
+
+
+{% schema %}
+{
+"name": "Custom Banner",
+"settings": [
+{ "type": "text", "id": "title", "label": "Title", "default": "Winter Collection" },
+{ "type": "textarea", "id": "subtitle", "label": "Subtitle", "default": "Bring warmth and style to your wardrobe" },
+{ "type": "text", "id": "primary_button_text", "label": "Primary Button Text", "default": "Shop Now" },
+{ "type": "url", "id": "primary_button_link", "label": "Primary Button Link", "default": "#/collections/all" },
+{ "type": "text", "id": "secondary_button_text", "label": "Secondary Button Text", "default": "Learn More" },
+{ "type": "url", "id": "secondary_button_link", "label": "Secondary Button Link", "default": "#/pages/about" }
+],
+"presets": [{ "name": "Custom Banner" }]
+}
+{% endschema %}

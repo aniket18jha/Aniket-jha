@@ -1,0 +1,12 @@
+{% comment %} Use this page template to add the custom sections in desired order {% endcomment %}
+
+
+{% layout none %}
+
+
+{% section 'custom-banner' %}
+{% section 'custom-grid' %}
+
+
+<link rel="stylesheet" href="{{ 'custom-styles.css' | asset_url }}">
+<script src="{{ 'custom-popup.js' | asset_url }}" defer></script>
